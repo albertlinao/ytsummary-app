@@ -61,6 +61,99 @@ export type Database = {
         }
         Relationships: []
       }
+      summary_table: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          model_used: string | null
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          model_used?: string | null
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          model_used?: string | null
+        }
+        Relationships: []
+      }
+      url_summary_table: {
+        Row: {
+          created_at: string
+          is_favorite: boolean
+          summary_id: string
+          url_id: string
+        }
+        Insert: {
+          created_at?: string
+          is_favorite?: boolean
+          summary_id: string
+          url_id: string
+        }
+        Update: {
+          created_at?: string
+          is_favorite?: boolean
+          summary_id?: string
+          url_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "url_summary_table_summary_id_fkey"
+            columns: ["summary_id"]
+            isOneToOne: false
+            referencedRelation: "summary_table"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "url_summary_table_url_id_fkey"
+            columns: ["url_id"]
+            isOneToOne: false
+            referencedRelation: "url_table"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      url_table: {
+        Row: {
+          count: number
+          created_at: string
+          id: string
+          updated_at: string
+          url: string
+          user_id: string
+          video_duration: number
+          video_id: string
+          video_title: string | null
+        }
+        Insert: {
+          count?: number
+          created_at?: string
+          id?: string
+          updated_at?: string
+          url: string
+          user_id: string
+          video_duration?: number
+          video_id: string
+          video_title?: string | null
+        }
+        Update: {
+          count?: number
+          created_at?: string
+          id?: string
+          updated_at?: string
+          url?: string
+          user_id?: string
+          video_duration?: number
+          video_id?: string
+          video_title?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
